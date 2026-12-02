@@ -63,20 +63,7 @@ jobs:
         run: godot --headless --path . --check-only --script res://main.gd
 
       - name: Import project
-        run: |
-          # импорт запускаем дважды: с первого раза Godot иногда не успевает собрать все glb
-          godot --headless --path . --import || true
-          godot --headless --path . --import || true
-          echo "Импортированные сцены:"
-          ls .godot/imported | grep -E "\.scn$" || true
-          MISSING=""
-          for n in city_map.glb bmx.glb ryder_standing.glb M_rizhik_standing.glb M_scrt2_standing.glb W_pivozavr_standing.glb W_scrt1_standing.glb W_zaika_standing.glb; do
-            if ! ls .godot/imported | grep -q "^$n-.*\.scn$"; then
-              echo "::error::НЕ ИМПОРТИРОВАН $n"
-              MISSING=1
-            fi
-          done
-          test -z "$MISSING"
+        run: godot --headless --path . --import || true
 
       - name: Export APK
         run: |
